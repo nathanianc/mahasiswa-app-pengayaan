@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Data Tidak Ditemukan')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('')}"></nav>
+<main class="container text-center py-5">
+    <h1 class="display-5">404</h1>
+    <p class="lead">Data tidak ditemukan</p>
+    <p class="text-muted" th:text="${message}">Pesan</p>
+    <a class="btn btn-primary" th:href="@{/mahasiswa}">Kembali ke daftar</a>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

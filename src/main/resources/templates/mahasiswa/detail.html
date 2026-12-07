@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detail Mahasiswa')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('daftar')}"></nav>
+
+<main class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="h4 mb-4">Detail Mahasiswa</h1>
+                    <dl class="row mb-4">
+                        <dt class="col-sm-4">NIM</dt>
+                        <dd class="col-sm-8" th:text="${mahasiswa.nim}"></dd>
+                        <dt class="col-sm-4">Nama</dt>
+                        <dd class="col-sm-8" th:text="${mahasiswa.nama}"></dd>
+                        <dt class="col-sm-4">Jurusan</dt>
+                        <dd class="col-sm-8" th:text="${mahasiswa.jurusan}"></dd>
+                        <dt class="col-sm-4">Tanggal Lahir</dt>
+                        <dd class="col-sm-8" th:text="${mahasiswa.tanggalLahir}"></dd>
+                    </dl>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-secondary" th:href="@{/mahasiswa}">Kembali</a>
+                        <a class="btn btn-primary"
+                           th:href="@{/mahasiswa/{nim}/edit(nim=${mahasiswa.nim})}">Edit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

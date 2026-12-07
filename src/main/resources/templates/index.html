@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Beranda')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('')}"></nav>
+<main class="container">
+    <h1 class="h3 mb-4">Aplikasi Pengelolaan Data Mahasiswa</h1>
+    <div class="row g-3">
+        <div class="col-12 col-md-4">
+            <a th:href="@{/dashboard}" class="card h-100 text-decoration-none">
+                <div class="card-body">
+                    <h2 class="h5">Dashboard</h2>
+                    <p class="text-muted mb-0">Ringkasan jumlah mahasiswa per jurusan.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-12 col-md-4">
+            <a th:href="@{/mahasiswa}" class="card h-100 text-decoration-none">
+                <div class="card-body">
+                    <h2 class="h5">Daftar Mahasiswa</h2>
+                    <p class="text-muted mb-0">Cari, urutkan, ubah, dan hapus data.</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-12 col-md-4">
+            <a th:href="@{/mahasiswa/baru}" class="card h-100 text-decoration-none">
+                <div class="card-body">
+                    <h2 class="h5">Tambah Mahasiswa</h2>
+                    <p class="text-muted mb-0">Input data mahasiswa baru.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Form Mahasiswa')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar(${isEdit} ? '' : 'baru')}"></nav>
+
+<main class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card">
+                <div class="card-body">
+                    <h1 class="h4 mb-4" th:text="${formTitle}">Form Mahasiswa</h1>
+
+                    <form th:action="${isEdit} ? @{/mahasiswa/{nim}(nim=${mahasiswa.nim})} : @{/mahasiswa}"
+                          th:object="${mahasiswa}" method="post" novalidate>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="nim">NIM</label>
+                            <input type="text" class="form-control" id="nim" th:field="*{nim}"
+                                   th:readonly="${isEdit}"
+                                   th:classappend="${#fields.hasErrors('nim')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nim')}"
+                                 th:errors="*{nim}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="nama">Nama</label>
+                            <input type="text" class="form-control" id="nama" th:field="*{nama}"
+                                   th:classappend="${#fields.hasErrors('nama')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nama')}"
+                                 th:errors="*{nama}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="jurusan">Jurusan</label>
+                            <input type="text" class="form-control" id="jurusan" th:field="*{jurusan}"
+                                   th:classappend="${#fields.hasErrors('jurusan')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('jurusan')}"
+                                 th:errors="*{jurusan}"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label" for="tanggalLahir">Tanggal Lahir</label>
+                            <input type="date" class="form-control" id="tanggalLahir" th:field="*{tanggalLahir}"
+                                   th:classappend="${#fields.hasErrors('tanggalLahir')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('tanggalLahir')}"
+                                 th:errors="*{tanggalLahir}"></div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Simpan</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/mahasiswa}">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
